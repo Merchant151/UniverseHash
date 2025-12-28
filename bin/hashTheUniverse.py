@@ -13,7 +13,7 @@ with open(".env") as env:
             print(f"api_key found: {key}")
 
 headers = {"Authorization": f"Bearer {key}"}
-url = 'https://exoplanetarchive.ipac.caltech.edu/TAP/sync?'
+url = 'https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+*+from+tables&format=json'
 
 request_example = 'https://exoplanetarchive.ipac.caltech.edu/cgi-bin/nstedAPI/nph-nstedAPI?&table=exoplanets&format=ipac&where=pl_kepflag=1'
 
