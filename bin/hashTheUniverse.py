@@ -56,6 +56,7 @@ if response.status_code == 200:
     activeParse = activeParse.replace('}',"")
     activeParse = activeParse.split(',')
     fileUrl = activeParse[-1].split(':',1)[-1].split('"')[1] 
+    print(f"image to hash found at: ")
     imgRes = requests.get(fileUrl)
     if imgRes.status_code == 200:
         with open("img_"+hashDate+"."+str(fileUrl[-3:]),'wb+') as image:
@@ -64,12 +65,17 @@ if response.status_code == 200:
     else: 
         print('Error in getting NASA image! exiting!')
         exit()
+elif response.status_code == 504: 
+    print('NASA API is not available likely maintenece please try again Later')
 else:
     print(f"Request faild with: {response.status_code}" )
 
+
 exampleHasher = hashlib.sha256()
 exampleHasher.update(imgRes.content)
+universeHash = exampleHasher.hexdigest()
+shortHash = universeHash[-5:]
 
 print('This is your UniverseHash! This number will never change for as long as you are in this universe. (and for as long as Nasa hosts these images) ')
-print(f"UniverseHash: {exampleHasher.hexdigest()}")
-print(f"")
+print(f"UniverseHash: {universeHash}")
+print(f"Shortened Hash: {shortHash} (last five digits)")

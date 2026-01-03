@@ -1,4 +1,8 @@
-
+#list of images to ingore 
+*.jpg
+*.jpeg
+*.png
+#my adds
 *.csv
 # Byte-compiled / optimized / DLL files
 __pycache__/
