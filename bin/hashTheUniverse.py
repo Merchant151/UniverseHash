@@ -1,5 +1,7 @@
 import hashlib
 import json
+from time import sleep
+from re import match
 import requests 
 
 key = ''
@@ -12,38 +14,55 @@ with open(".env") as env:
             key = API_KEY
             break
 
+
 if(key == ''):
     print('please create .env file and put NASA key in it')
     print('NASA_KEY=YOUR_KEY')
     print('Generate a key here: https://api.nasa.gov/')
     exit()
 
+print('welcome to UniverseHash lets create your unique Universe Hash!')
+hashDate = '2000-02-26'
+while(True):
+    sleep(1)
+    print('Please choose any date after June 16th 1995.')
+    print('Enter a unique date in the format of YYYY-MM-DD or type (d)efault')
+    usrIn = input()
+    usrIn = usrIn.lower()
+    pattern = r'^\d{4}-\d{2}-\d{2}$'
+    if(usrIn == 'd' or usrIn == "default"):
+        print(f'Using Date {hashDate}')
+        sleep(1)
+        break
+    elif(match(pattern,usrIn)):
+        hashDate = usrIn
+        print(f'Using Date {hashDate}')
+        sleep(1)
+        break
+    print('improper fomrat: try d or 2021-12-13')
+
+
 headers = {"Authorization": f"Bearer {key}"}
 url = 'https://api.nasa.gov/planetary/apod?'
 url = url + 'api_key='+key
-url = url + '&date=' + '2000-02-26'
+url = url + '&date=' + hashDate
 
 response = requests.get(url)
 
 if response.status_code == 200:
-    print(f"status Code: {response.status_code}")
     activeParse = response.text
     activeParse = activeParse.strip()
     activeParse = activeParse.replace('{',"")
     activeParse = activeParse.replace('}',"")
-    print(activeParse)
     activeParse = activeParse.split(',')
     fileUrl = activeParse[-1].split(':',1)[-1].split('"')[1] 
-    print(activeParse[-1].split(':',1)[-1].split('"')[1])
     imgRes = requests.get(fileUrl)
     if imgRes.status_code == 200:
-        #print(imgRes.text)
-        print("extension = " + fileUrl[-3:])
-        with open("img."+str(fileUrl[-3:]),'wb+') as image:
+        with open("img_"+hashDate+"."+str(fileUrl[-3:]),'wb+') as image:
             image.write(imgRes.content)
 
     else: 
-        print('error in getting NASA data! exiting')
+        print('Error in getting NASA image! exiting!')
         exit()
 else:
     print(f"Request faild with: {response.status_code}" )
@@ -51,6 +70,6 @@ else:
 exampleHasher = hashlib.sha256()
 exampleHasher.update(imgRes.content)
 
-
-print(exampleHasher.digest())
-print(exampleHasher.hexdigest())
+print('This is your UniverseHash! This number will never change for as long as you are in this universe. (and for as long as Nasa hosts these images) ')
+print(f"UniverseHash: {exampleHasher.hexdigest()}")
+print(f"")
