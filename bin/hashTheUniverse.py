@@ -21,7 +21,7 @@ if(key == ''):
     print('Generate a key here: https://api.nasa.gov/')
     exit()
 
-print('welcome to UniverseHash lets create your unique Universe Hash!')
+print('Welcome to UniverseHash lets create your unique Universe Hash!')
 hashDate = '2000-02-26'
 while(True):
     sleep(1)
@@ -68,8 +68,10 @@ if response.status_code == 200:
         exit()
 elif response.status_code == 504: 
     print('NASA API is not available likely maintenece please try again Later')
+    exit()
 else:
     print(f"Request faild with: {response.status_code}" )
+    exit()
 
 
 exampleHasher = hashlib.sha256()
