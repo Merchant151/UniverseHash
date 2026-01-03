@@ -27,6 +27,7 @@ while(True):
     sleep(1)
     print('Please choose any date after June 16th 1995.')
     print('Enter a unique date in the format of YYYY-MM-DD or type (d)efault')
+    print('input: ',end='')
     usrIn = input()
     usrIn = usrIn.lower()
     pattern = r'^\d{4}-\d{2}-\d{2}$'
