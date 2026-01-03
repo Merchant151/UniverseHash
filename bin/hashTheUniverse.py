@@ -31,13 +31,25 @@ if response.status_code == 200:
     activeParse = activeParse.strip()
     activeParse = activeParse.replace('{',"")
     activeParse = activeParse.replace('}',"")
+    print(activeParse)
     activeParse = activeParse.split(',')
-    print(activeParse[-1].split(':'))
+    fileUrl = activeParse[-1].split(':',1)[-1].split('"')[1] 
+    print(activeParse[-1].split(':',1)[-1].split('"')[1])
+    imgRes = requests.get(fileUrl)
+    if imgRes.status_code == 200:
+        #print(imgRes.text)
+        print("extension = " + fileUrl[-3:])
+        with open("img."+str(fileUrl[-3:]),'wb+') as image:
+            image.write(imgRes.content)
+
+    else: 
+        print('error in getting NASA data! exiting')
+        exit()
 else:
     print(f"Request faild with: {response.status_code}" )
 
 exampleHasher = hashlib.sha256()
-exampleHasher.update(b"1")
+exampleHasher.update(imgRes.content)
 
 
 print(exampleHasher.digest())
