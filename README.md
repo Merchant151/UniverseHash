@@ -1,6 +1,6 @@
-# Project Title
+# UniverseHash
 
-UniverseHash
+Hash The Universe! 
 
 ## Description
 
