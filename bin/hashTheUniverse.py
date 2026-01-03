@@ -27,7 +27,12 @@ response = requests.get(url)
 
 if response.status_code == 200:
     print(f"status Code: {response.status_code}")
-    print(f"Response as JSON (Dictionary): {response.text}")
+    activeParse = response.text
+    activeParse = activeParse.strip()
+    activeParse = activeParse.replace('{',"")
+    activeParse = activeParse.replace('}',"")
+    activeParse = activeParse.split(',')
+    print(activeParse[-1].split(':'))
 else:
     print(f"Request faild with: {response.status_code}" )
 
