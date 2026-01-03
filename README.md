@@ -6,7 +6,7 @@ Hash The Universe!
 
 Have you ever needed to confirm that you are in the same universe? With this project you can do that by createing a hash of data that could only exist in this universe! 
 
-I created this project out of a curiosity about the SHA-256 hashing algorithm. An algorithm which most digital security in the modern age relies on. This project when run lets you pick a date and return an image from NASA's a picture of the day API. It will then download and hash that picture returning a hash that will never change for as long as the API is hosted by nasa. 
+I created this project out of a curiosity about the SHA-256 hashing algorithm. An algorithm which most digital security in the modern age relies on. This project when run lets you pick a date and return an image from NASA's a picture of the day API. It will then download and hash that picture returning a hash that will never change for as long as the API is hosted by NASA. 
 
 This project was a great learning experence in practicing Python API usage and hashing with SHA.
 
